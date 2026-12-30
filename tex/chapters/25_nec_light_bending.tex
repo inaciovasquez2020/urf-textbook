@@ -1,0 +1,266 @@
+\chapter{Nonlinear Light Bending and Rigidity under the Null Energy Condition}
+\label{chap:nec-light-bending}
+
+\section{What the theorem says}
+
+In a static, spherically symmetric, horizonless Einstein-matter model
+with a regular reduced center and asymptotic flatness, the radial and
+tangential null energy conditions force every admissible unbound
+scattering orbit with a simple turning point to have nonnegative total
+deflection. A single such orbit with exactly zero total deflection forces
+the reduced metric to be Minkowski everywhere. The result is
+nonperturbative: there is no weak-field expansion and no separate
+assumption that the mass function or energy density is nonnegative.
+
+\noindent\textbf{Inherited status: Verified (Lean-verified reduced model).}
+The formal authority is the certificate in
+\href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/tree/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230}{\texttt{dfm-mkc-cosmology}},
+at the immutable research commit documented below, not this textbook.
+The full tensor-to-reduced-equations and spacetime-geodesic-to-integral
+formalizations are open.
+
+\section{Reduced Einstein data and orbit}
+
+Use geometrized units, with positive coupling $C$ (in the usual
+Einstein normalization, $C=4\pi$). For positive areal radius $r$ write
+\[
+ ds^2=-f(r)e^{2\psi(r)}dt^2+\frac{dr^2}{f(r)}
+       +r^2d\Omega^2,\qquad f(r)=1-\frac{2m(r)}{r}.
+\]
+Here $E$ denotes energy density, $P$ radial pressure, and $T$ tangential
+pressure. The certificate assumes real-valued data $m,E,P,T,\psi$,
+continuity of $m,P,\psi$ on the nonnegative radius axis, $m(0)=0$, and $f>0$ for
+$r>0$. The reduced equations hold with ordinary derivatives at every
+positive radius:
+\begin{align}
+ m'&=Cr^2E,\\
+ P'&=-(E+P)\frac{m+Cr^3P}{r(r-2m)}+\frac{2(T-P)}{r},\\
+ \psi'&=\frac{Cr^2(E+P)}{r-2m}.
+\end{align}
+The radial and tangential null energy conditions are
+\[
+ \eta:=E+P\geq0,\qquad \tau:=E+T\geq0.
+\]
+The exact asymptotic hypotheses are $m(r)/r\to0$ and $\psi(r)\to0$
+as $r\to\infty$. Bounded total mass is not required by the certificate.
+
+For the orbit parameter $B>0$ and inverse radius $u=1/r$ define
+\[
+ K(u)=Be^{-2\psi(1/u)}+2m(1/u)u^3,\qquad F(u)=K(u)-u^2,
+ \quad K(0)=B.
+\]
+In the usual geometric interpretation $B=b^{-2}$, where $b$ is the
+impact parameter. Indeed, for an equatorial null geodesic with nonzero
+angular momentum $L$ and conserved energy $\mathcal E$, the null
+constraint in this metric gives
+\[
+ \dot r^2=\mathcal E^2e^{-2\psi}-fL^2/r^2,\qquad
+ {\left(\frac{du}{d\varphi}\right)}^2
+ =\frac{\mathcal E^2}{L^2}e^{-2\psi}-u^2+2mu^3 .
+\]
+This is the conventional explanatory derivation; it is not a
+tensor-level or geodesic-level Lean theorem of this package.
+
+A candidate scattering orbit is admissible when its turning inverse
+radius $u_0>0$ satisfies $F(u_0)=0$, $F(u)>0$ for $0<u<u_0$,
+and $F'(u_0)=-a$ for some $a>0$. The simple-root condition excludes
+degenerate turning points and supplies endpoint integrability.
+The reduced half-angle and unwrapped deflection are
+\[
+ \Phi=\int_0^{u_0}\frac{du}{\sqrt{F(u)}},
+ \qquad \Delta=2\Phi-\pi.
+\]
+Zero here is zero unwrapped deflection, not an angle reduced modulo
+$2\pi$.
+
+\section{A monotone mass-pressure invariant}
+
+The key quantity is not the mass function alone. Define
+\[
+ Q(r)=3m(r)+Cr^3P(r).
+\]
+Differentiating $Q$ and substituting the three reduced equations gives
+\begin{equation}
+ Q'+\psi'Q=Cr^2\left(\frac{\eta}{f}+2\tau\right).
+ \label{eq:nec-lb-weighted-ode}
+\end{equation}
+The cancellation follows by collecting the terms proportional to
+$\eta$ and using $(r-2m)=rf$. Multiplication by $e^\psi$ gives
+\begin{equation}
+ (e^\psi Q)'=Cr^2e^\psi\left(\frac{\eta}{f}+2\tau\right)\geq0.
+ \label{eq:nec-lb-monotone}
+\end{equation}
+At the center $Q(0)=0$ by $m(0)=0$ and the stated continuity.
+Thus $e^\psi Q$ is monotone and $Q(r)\geq0$ on the positive axis.
+Also $\psi'\geq0$ follows immediately from the radial null energy condition.
+
+This monotonicity argument makes both energy inequalities useful,
+without replacing them by a density sign assumption.
+
+\section{Exact orbit comparison}
+
+The second identity converts the matter constraint into an orbit
+constraint. At positive $u$, with $r=1/u$,
+\begin{equation}
+ \frac{K'(u)}2=\frac{Q(r)}{r^2}+r^2\psi'(r)F(u).
+ \label{eq:nec-lb-orbit}
+\end{equation}
+To check it, differentiation gives
+$K'/2=B e^{-2\psi}r^2\psi'+3mu^2-m'u$.
+On inserting $Q=3m+Cr^3P$ and $m'=Cr^2E$, the remaining
+terms agree because $\psi' r^2 f u^2=\psi'f=Cr(E+P)$.
+Both terms on the right of~\eqref{eq:nec-lb-orbit} are nonnegative
+on the admissible branch. Consequently $K$ is nondecreasing there.
+The asymptotic hypotheses imply continuity at $u=0$: the mass term
+can be written $2(m(r)/r)u^2$ and tends to zero, while
+$Be^{-2\psi}$ tends to $B$. Hence
+\[
+ K(u)\le K(u_0)=u_0^2,\qquad
+ 0<F(u)\le u_0^2-u^2 \quad (0<u<u_0).
+\]
+Near the turning point the negative derivative yields
+$F(u)\geq(a/2)(u_0-u)$ for $u<u_0$ sufficiently close to $u_0$.
+The corresponding reciprocal square-root majorant is integrable.
+At the other endpoint $F(0)=B>0$; continuity and positivity control
+the remaining compact subinterval. Therefore the scattering integral
+exists and comparison with the exact flat reference gives
+\[
+ \Phi\geq\int_0^{u_0}\frac{du}{\sqrt{u_0^2-u^2}}
+ =\frac{\pi}{2},\qquad \Delta\geq0.
+\]
+
+\begin{theorem}[Reduced NEC deflection and equality rigidity;
+ inherited Verified status]
+\label{thm:nec-lb-reduced}
+Under the reduced hypotheses and the admissible simple-turning
+conditions above, $\Delta\geq0$. Furthermore,
+\[
+ \Delta=0\quad\Longleftrightarrow\quad
+ m(r)=\psi(r)=0\ \text{for every }r>0.
+\]
+If the reduced metric is nonflat at any positive radius, every such
+scattering orbit has $\Delta>0$.
+At equality $E=P=T=0$ and $f=1$ for $r>0$; the reduced coefficients
+also satisfy $m(0)=\psi(0)=P(0)=0$ and the formal extension $f(0)=1$.
+\end{theorem}
+
+\begin{proof}
+The sign follows from the comparison just derived.
+For equality, the continuous nonnegative difference of the two
+integrands on $(0,u_0)$ must vanish throughout that open interval:
+otherwise its integral is strictly positive on a smaller interval.
+Thus $F(u)=u_0^2-u^2$ and $K$ is constant on $(0,u_0)$.
+Equation~\eqref{eq:nec-lb-orbit} forces $Q=0$ and $\psi'=0$
+for $r>1/u_0$, because $F>0$ there and both terms are nonnegative.
+
+For any finite $r\geq0$, choose $R>\max(r,1/u_0)$.
+The monotonicity~\eqref{eq:nec-lb-monotone} sandwiches
+$e^{\psi(r)}Q(r)$ between its zero values at $0$ and $R$.
+Therefore $Q=0$ everywhere. Its differential equation, the positive
+coefficients, and $\eta,\tau\geq0$ then force $\eta=\tau=0$ at every
+positive radius. The pressure equation gives $P'=0$, and the redshift
+equation gives $\psi'=0$ there. From $Q=0$,
+$3m=-Cr^3P$; since $P$ is constant, $m/r\to0$ implies $P=0$.
+The NEC equalities give $E=T=0$, and the asymptotic normalization
+gives $\psi=0$. Continuity and the center condition give the
+stated reduced coefficient extension (and $P(0)=0$ by continuity). Conversely $m=\psi=0$ yields
+$K=B=u_0^2$ and hence $\Delta=0$ by the flat reference integral.
+Nonnegativity and this equivalence imply strictness for nonflat data.
+\end{proof}
+
+\begin{example}[Nonvacuity]
+For $m=E=P=T=\psi=0$ and any $C>0$, choose any $u_0>0$,
+$B=u_0^2$ and $a=2u_0$. Then $F=u_0^2-u^2$ satisfies the
+admissibility and simple-root conditions and gives $\Delta=0$.
+The formal certificate constructs this Minkowski witness explicitly at $C=4\pi$.
+\end{example}
+
+\section{Scope, interpretation, and prior work}
+
+The sign is a statement about total asymptotic scattering in the
+specified spherical model. It does not assert that every local
+coordinate acceleration points inward, that every individual ray in
+an arbitrary nonspherical spacetime has this sign, or that all
+spacetimes satisfying an energy condition obey the equality rigidity.
+For example, cancellation between distinct lenses lies outside
+spherical symmetry; singular negative-mass Schwarzschild data do not
+satisfy the regular-center hypotheses. Captured or radial trajectories,
+photon-sphere limits, rotating geometries, and time-dependent metrics
+are not covered here.
+
+The earlier GRF finite-capacity essay and its November 25, 2026
+erratum distinguish an optical-index analogue from matter satisfying
+the physical Einstein equations. This chapter treats a different,
+more restrictive question: what the reduced Einstein equations
+and both null energy conditions imply about the integrated
+scattering angle. It neither erases the earlier optical counterexamples
+nor promotes finite capacity to an independent physical energy condition.
+The local-to-global structure here is a nonnegative weighted source,
+a nonnegative orbit identity, an exact flat comparison, and rigidity
+through saturation of both inequalities.
+
+For context, see V.~Perlick,
+\href{https://doi.org/10.12942/lrr-2004-9}{\emph{Gravitational Lensing from a Spacetime Perspective}},
+Living Reviews in Relativity \textbf{7}, 9 (2004),
+and G.~W.~Gibbons and M.~C.~Werner,
+\href{https://doi.org/10.1088/0264-9381/25/23/235009}{\emph{Applications of the Gauss--Bonnet theorem to gravitational lensing}},
+Classical and Quantum Gravity \textbf{25}, 235009 (2008).
+These give established exact-geodesic and optical-curvature context,
+respectively. The present route uses the stated reduced matter
+equations and does not assume a Gaussian-curvature sign.
+The literature priority of the particular weighted invariant and
+single-orbit equality theorem is undetermined; independent
+mathematical review is pending.
+
+\section{Certificate and verification boundary}
+
+Source: \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/pull/384}{dfm-mkc-cosmology PR 384},
+merged December 30, 2026. The exact research revision is
+\path{316f22f016c23712a797a07772dceec5e5e75664}.
+The formal package is
+\path{research/certificates/light_bending_nec_20261230/}.
+Every result below has inherited status Verified (Lean-verified under
+the explicit reduced hypotheses). Declaration names carry the
+\path{LightBending} namespace.
+
+\begin{itemize}
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingPhysical.lean}{\texttt{LightBendingPhysical.lean}}:
+  \path{physical_mass_pressure_ode}.
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingGlobalRigidity.lean}{\texttt{LightBendingGlobalRigidity.lean}}:
+  \path{reduced_weighted_Q_monotone},
+  \path{exterior_Q_zero_implies_global_Q_zero},
+  \path{global_Q_zero_implies_NEC_saturation}.
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingIntegrated.lean}{\texttt{LightBendingIntegrated.lean}}:
+  \path{reduced_data_orbit_derivative}.
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingDeflection.lean}{\texttt{LightBendingDeflection.lean}}:
+  \path{physical_scattering_integrable},
+  \path{physical_nec_total_deflection_nonnegative}.
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingIntegralRigidity.lean}{\texttt{LightBendingIntegralRigidity.lean}}:
+  \path{zero_deflection_exterior_rigidity}.
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingMinkowski.lean}{\texttt{LightBendingMinkowski.lean}}:
+  \path{zero_deflection_global_minkowski_reduced}.
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingCompletion.lean}{\texttt{LightBendingCompletion.lean}}:
+  \path{reduced_zero_deflection_iff_flat},
+  \path{minkowski_scattering_witness}.
+\item \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/LightBendingFinal.lean}{\texttt{LightBendingFinal.lean}}:
+  \path{nonflat_strictly_positive_deflection},
+  \path{zero_deflection_metric_all_radii}.
+\end{itemize}
+The package records 17 Lean proof modules and 101 audited declarations
+on Lean 4.29.0, with mathlib pinned to
+\path{69cbc416b3f58ba11e331db067644d0508e78341}.
+Its \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/VERIFICATION.json}{verification receipt}
+and \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/316f22f016c23712a797a07772dceec5e5e75664/research/certificates/light_bending_nec_20261230/final-axiom-audit.json}{axiom audit}
+record a fresh source rebuild and permit only
+\path{propext}, \path{Classical.choice}, and \path{Quot.sound}.
+The source repository's dedicated
+\href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/actions/runs/52841009608}{pull-request verification}
+passed. This is inherited evidence, not independent verification by
+the textbook.
+
+The remaining formal obligations are the tensor derivation, the
+geodesic-to-integral bridge, and smooth manifold extension at the
+center. In particular, the center coefficient result does not claim
+central density or tangential-pressure vanishing without their
+continuity assumptions. Neither literature novelty nor independent
+external review has been established.
