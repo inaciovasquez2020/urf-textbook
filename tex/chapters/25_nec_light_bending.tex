@@ -29,7 +29,7 @@ Einstein normalization, $C=4\pi$). For positive areal radius $r$ write
 \]
 Here $E$ denotes energy density, $P$ radial pressure, and $T$ tangential
 pressure. The certificate assumes real-valued data $m,E,P,T,\psi$,
-continuity of $m,P,\psi$ on $[0,\infty)$, $m(0)=0$, and $f>0$ for
+continuity of $m,P,\psi$ on the nonnegative radius axis, $m(0)=0$, and $f>0$ for
 $r>0$. The reduced equations hold with ordinary derivatives at every
 positive radius:
 \begin{align}
@@ -55,8 +55,8 @@ angular momentum $L$ and conserved energy $\mathcal E$, the null
 constraint in this metric gives
 \[
  \dot r^2=\mathcal E^2e^{-2\psi}-fL^2/r^2,\qquad
- \left(\frac{du}{d\varphi}\right)^2
- =(\mathcal E/L)^2e^{-2\psi}-u^2+2mu^3 .
+ {\left(\frac{du}{d\varphi}\right)}^2
+ =\frac{\mathcal E^2}{L^2}e^{-2\psi}-u^2+2mu^3 .
 \]
 This is the conventional explanatory derivation; it is not a
 tensor-level or geodesic-level Lean theorem of this package.
@@ -92,7 +92,7 @@ $\eta$ and using $(r-2m)=rf$. Multiplication by $e^\psi$ gives
 \end{equation}
 At the center $Q(0)=0$ by $m(0)=0$ and the stated continuity.
 Thus $e^\psi Q$ is monotone and $Q(r)\geq0$ on the positive axis.
-Also $\psi'\geq0$ follows immediately from the radial NEC.
+Also $\psi'\geq0$ follows immediately from the radial null energy condition.
 
 This monotonicity argument makes both energy inequalities useful,
 without replacing them by a density sign assumption.
@@ -109,7 +109,7 @@ To check it, differentiation gives
 $K'/2=B e^{-2\psi}r^2\psi'+3mu^2-m'u$.
 On inserting $Q=3m+Cr^3P$ and $m'=Cr^2E$, the remaining
 terms agree because $\psi' r^2 f u^2=\psi'f=Cr(E+P)$.
-Both terms on the right of \eqref{eq:nec-lb-orbit} are nonnegative
+Both terms on the right of~\eqref{eq:nec-lb-orbit} are nonnegative
 on the admissible branch. Consequently $K$ is nondecreasing there.
 The asymptotic hypotheses imply continuity at $u=0$: the mass term
 can be written $2(m(r)/r)u^2$ and tends to zero, while
@@ -150,11 +150,11 @@ For equality, the continuous nonnegative difference of the two
 integrands on $(0,u_0)$ must vanish throughout that open interval:
 otherwise its integral is strictly positive on a smaller interval.
 Thus $F(u)=u_0^2-u^2$ and $K$ is constant on $(0,u_0)$.
-Equation \eqref{eq:nec-lb-orbit} forces $Q=0$ and $\psi'=0$
+Equation~\eqref{eq:nec-lb-orbit} forces $Q=0$ and $\psi'=0$
 for $r>1/u_0$, because $F>0$ there and both terms are nonnegative.
 
 For any finite $r\geq0$, choose $R>\max(r,1/u_0)$.
-The monotonicity \eqref{eq:nec-lb-monotone} sandwiches
+The monotonicity~\eqref{eq:nec-lb-monotone} sandwiches
 $e^{\psi(r)}Q(r)$ between its zero values at $0$ and $R$.
 Therefore $Q=0$ everywhere. Its differential equation, the positive
 coefficients, and $\eta,\tau\geq0$ then force $\eta=\tau=0$ at every
