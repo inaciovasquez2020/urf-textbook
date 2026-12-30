@@ -1,0 +1,25 @@
+name: LaTeX HTML Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-full
+
+      - name: Build HTML
+        run: make4ht -u -f html5+unicode main.tex
+
+      - name: Confirm HTML output
+        run: test -s main.html
