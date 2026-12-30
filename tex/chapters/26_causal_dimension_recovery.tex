@@ -1,0 +1,103 @@
+\chapter{Statistical Recovery of Causal Dimension}
+\label{chap:causal-dimension-recovery}
+
+\section{A finite observation of a geometric model}
+
+The Chronos causal sampling model takes four independent uniform points
+in a unit Minkowski diamond with one time coordinate and $d-1$ spatial
+coordinates. Each unordered pair receives one of three labels: unrelated,
+causally ordered forward, or causally ordered backward. There are
+$3^6=729$ labelled codes, of which 219 satisfy the transitivity constraints
+in the finite enumeration. The resulting law depends on the dimension.
+
+For a valid code $c$, let $e(c)$ be the number of linear extensions of
+the associated order, and let $a(c)$ count extensions in which the
+first two entries are causally ordered. The observation is
+\[
+ X(c)=\frac{a(c)}{e(c)},\qquad 0\leq X(c)\leq 1.
+\]
+The expectation under the dimension-dependent law is denoted by $p_d$.
+The finite enumeration and its physical probability representation
+are separate obligations in the formal development.
+
+\section{The ten-motif identity}
+
+For each valid code, let $b(c)$ count compatible orders whose last
+two entries are causally ordered. A motif counts injective label
+assignments realizing a specified list of directed edges, with
+the reversed-order count added to make it symmetric. The
+ten-motif certificate gives an explicit integer combination $H(c)$
+of these symmetric counts satisfying
+\[
+ 2880\bigl(a(c)+b(c)\bigr)=e(c)H(c).
+\]
+Consequently the average of the front and back scores equals
+$H(c)/5760$. Time-reversal symmetry identifies their expectations
+under the physical sampling law. The result is an exact finite
+reduction of the dimension-dependent expectation, not an
+approximation by a truncated series.
+
+\section{Identification and finite-sample recovery}
+
+The integrated dimension theorem establishes positivity and strict
+contraction:
+\[
+ p_d>0,\qquad p_{d+1}<\frac45p_d\qquad(d\geq1).
+\]
+In particular $p_1=1$. The sequence identifies the positive integer
+dimension within this sampling model. The contraction also separates
+the relative tolerance intervals with endpoints $8p_d/9$ and $10p_d/9$:
+the upper endpoint of the next interval is strictly smaller than
+the lower endpoint of the current interval.
+
+Fix a maximum dimension $D$. For $n>0$ independent observations,
+let $\overline X_n$ denote their mean. The decoder returns the unique
+candidate $d$ between $1$ and $D$ for which
+\[
+ |\overline X_n-p_d|\leq p_d/9,
+\]
+or returns no candidate when none exists. Under the specified
+independent sampling law, its error probability satisfies
+\[
+ \Pr(\text{decoder error})\leq
+       2\exp(-np_D/180).
+\]
+Thus for $0<\delta<1$, the sufficient sample condition is
+\[
+ n p_D\geq180\log(2/\delta).
+\]
+This is a quantitative statistical theorem, not a measurement of the
+dimension of the physical universe.
+
+\section{A necessary cost}
+
+A complementary theorem treats deterministic decoders of the score
+sequence. For adjacent dimensions $d,d+1$ with $12p_d\leq1$, the larger
+of their two error probabilities is at least $\exp(-12np_d)$.
+If both errors are at most $\delta$ with $0<\delta<1$, this implies
+\[
+ n p_d\geq\frac{1}{12}\log(1/\delta).
+\]
+The common all-zero sample supplies the obstruction. Since $p_d$
+decays with dimension, no fixed finite sample budget guarantees a
+uniform error strictly below one over all positive dimensions for this
+deterministic score decoder class. The lower bound does not cover all
+possible observations of the full causal order.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified.}
+The structural identification, separation, concentration, decoder,
+and necessary sample bounds are recorded in the following immutable
+Chronos research revisions:
+\begin{itemize}
+ \item \href{https://github.com/inaciovasquez2020/chronos-urf-rr/blob/5acc6d15a326a8e350f63ed1063518a016d32263/lean/DimensionIdentification.lean}{Dimension identification},
+ \path{physical_positive_all} and \path{physical_contraction_all}.
+ \item \href{https://github.com/inaciovasquez2020/chronos-urf-rr/blob/c634bd346651fa0b7fc523d55fbef423f3b1f910/lean/DimensionDecoder.lean}{Dimension decoder} and
+ \href{https://github.com/inaciovasquez2020/chronos-urf-rr/blob/c634bd346651fa0b7fc523d55fbef423f3b1f910/lean/DimensionSampleLowerBound.lean}{necessary sample complexity}.
+ \item \href{https://github.com/inaciovasquez2020/chronos-urf-rr/blob/c634bd346651fa0b7fc523d55fbef423f3b1f910/lean/DimensionTenMotifs.lean}{Ten-motif decomposition},
+ \path{pointwise_ten} and \path{physical_ten}.
+ \item \href{https://github.com/inaciovasquez2020/chronos-urf-rr/pull/1428}{Integration record}: 166 cumulative declaration axiom audits.
+\end{itemize}
+Empirical spacetime identification and independent scientific review
+remain outside the certificate.

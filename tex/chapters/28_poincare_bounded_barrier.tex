@@ -1,0 +1,57 @@
+\chapter{A Certified Bounded Descent Obstruction}
+\label{chap:bounded-descent-obstruction}
+
+\section{The independent Poincare program}
+
+The classical Poincare conjecture is an established theorem.
+The separate objective here is an independent formal derivation via
+a finite combinatorial descent framework. The obstruction described
+in this chapter is a result inside that framework, not a disproof
+of the classical theorem.
+
+The U16 certificate specifies an initial state, a potential
+\path{PhiSupport}, and a certified bounded-path relation. The initial
+potential is 352. The cap 364 permits an increase of twelve units
+above that initial value. The formal statement quantifies over
+certified finite paths with no restriction on the number of steps.
+
+\section{The invariant}
+
+Write $v_0$ for the initial state and $P(v)$ for its potential.
+For every path permitted by the certificate at cap 364,
+\[
+ v_0\longrightarrow v_1\longrightarrow\cdots\longrightarrow v_m,
+ \qquad P(v_m)\geq352.
+\]
+The crucial distinction is between an enumeration of paths up to
+a chosen length and an inductive invariant that holds for arbitrary
+finite length. In this certificate the structural path invariant
+is propagated under the permitted transitions. Its initial case
+and preservation imply the final potential bound by induction
+on the certified path. Hence a strictly descending endpoint
+cannot be obtained while remaining within this certificate.
+
+\section{Supplementary escape computation}
+
+A separate two-escape search reports three finite case counts:
+136256, 498204 and 950272, for a total of 1584732.
+The recorded computational outcome is no witness within the
+implemented search domain. These counts document the bounded
+search and its closure checks; they do not quantify over every
+possible escape sequence. In particular the computation does not
+replace the invariant, prove an unrestricted upper barrier, or
+settle the global topological argument.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified for the bounded
+path obstruction; computation passed for the separately specified
+two-escape search.}
+\begin{itemize}
+ \item \href{https://github.com/inaciovasquez2020/poincare-new-derivation/blob/0280652e83fb7b16007ed2f0c95a65d689a30671/lean/Poincare/U16ExactBarrier/U16UnconditionalLowerBound.lean}{U16 lower bound},
+ \path{initial_structural_path_invariant},
+ \path{initial_cap364_lower_bound} and
+ \path{initial_cap364_no_descent}.
+ \item \href{https://github.com/inaciovasquez2020/poincare-new-derivation/blob/a3a6c62d4406d47d31ab85affe8f9b688c591973/research/u16-two-escape/README.md}{Two-escape computation and scope}.
+\end{itemize}
+Global descent and an independent Poincare derivation remain open.

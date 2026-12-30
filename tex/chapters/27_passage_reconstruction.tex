@@ -1,0 +1,74 @@
+\chapter{Passage-Time Reconstruction and Stability}
+\label{chap:passage-reconstruction}
+
+\section{The row inverse problem}
+
+Let $V$ be a finite state space, and let $q(i,k)$ be nonnegative
+transition rates with zero diagonal. For a target $j$, let $m_j(i)$
+be a passage-time solution with $m_j(j)=0$. On nontarget states the
+equation is
+\[
+ \sum_k q(i,k)\bigl(m_j(k)-m_j(i)\bigr)=-1.
+\]
+Assume a known positive support $S_i$ for each row. If $T$ is the
+set of measured targets, form the row operator
+\[
+ (A_i v)_j=\sum_{k\in S_i}
+     v_k\bigl(m_j(k)-m_j(i)\bigr),\qquad j\in T,\quad j\ne i.
+\]
+The measured passage equations are linear in the unknown rates.
+
+\section{Exact reconstruction criterion}
+
+For compatible positive rates on the prescribed supports, global
+uniqueness from the given passage equations is equivalent to
+injectivity of every row operator. Injectivity implies uniqueness
+by subtraction of two solutions. Conversely, a nonzero kernel vector
+in a deficient row gives a sufficiently small perturbation of a
+strictly positive solution on that support. It preserves the observed
+equations while changing the generator.
+
+A measured left inverse also provides a quantitative certificate.
+If all measured passage values have error at most $\eta$, the
+row-operator error in the supremum norm is bounded by
+\[
+ \delta=2|S_i|\eta.
+\]
+Suppose the measured left inverse has norm bound $C>0$ and its
+identity defect is at most $\varepsilon$. The effective margin is
+\[
+ \gamma=(1-\varepsilon)/C-\delta.
+\]
+When $\gamma>0$, the rate error obeys a residual bound of the form
+\[
+ \|q-\widehat q\|_\infty\leq
+ \frac{\mathrm{residual}+\delta\|\widehat q\|_\infty}{\gamma}.
+\]
+The bound results from the lower norm estimate for the actual
+operator and the triangle inequality for the observed residual.
+The sharpness certificate concerns a specified restricted row;
+it is not a universal calibration of every network.
+
+\section{An exact separation example}
+
+In the three-state directed cycle, all three consecutive rates are
+one. Change the rate from 0 to 1 to $1/2$ and introduce the rate
+from 0 to 2 equal to $1/4$. Leave the other two rates unchanged.
+Both generators are irreducible. The target-0 and target-2 passage
+vectors are unchanged, respectively $(0,2,1)$ and $(2,1,0)$.
+The target-1 vector changes from $(1,0,2)$ to $(5/2,0,7/2)$.
+Direct substitution in the passage equations verifies each vector.
+Thus observing two targets does not in general determine a third
+when the competing supports are allowed to differ.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified.}
+\begin{itemize}
+ \item \href{https://github.com/inaciovasquez2020/urf-core/blob/063a75d2cea50b2a7e68657b0a93c25d72c87b46/lean/URF/Spiderweb/GlobalEquivalence.lean}{Global equivalence}, \path{global_reconstruction_iff}.
+ \item \href{https://github.com/inaciovasquez2020/urf-core/blob/c194dded6e0d28260076667ed87cb0810e5d45d5/lean/URF/Spiderweb/Stability/ProductionBridge.lean}{Production stability bridge}, \path{rate_observation_perturbation_bound}.
+ \item \href{https://github.com/inaciovasquez2020/urf-core/pull/633}{Stability integration}: 220 declaration axiom audits.
+ \item \href{https://github.com/inaciovasquez2020/urf-core/blob/a2422f47d6f9f455466161ac540b895f3f6de9f7/lean/URF/Spiderweb/Cycle3Separation.lean}{Three-state passage separation}, \path{cycle3_passage_separation}.
+\end{itemize}
+The reconstruction criterion is support-dependent. Clinical efficacy
+and identification of unrestricted physical networks are not implied.

@@ -1,0 +1,52 @@
+\chapter{Simultaneous Conjugation in the Three-Letter Group}
+\label{chap:s3-holonomy-orbits}
+
+\section{The finite orbit problem}
+
+Let $S_3$ be the permutation group on three letters. It acts on
+ordered $k$-tuples of elements of $S_3$ by simultaneous conjugation:
+\[
+ g\cdot(h_1,\ldots,h_k)
+   =(gh_1g^{-1},\ldots,gh_kg^{-1}).
+\]
+Two tuples in the same orbit represent the same data up to a
+single global change of group frame. The tuple order is retained.
+
+By Burnside's counting identity, the number of orbits is the
+average number of fixed tuples. For a fixed $g$, a tuple is fixed
+exactly when every entry lies in the centralizer of $g$.
+The identity has centralizer size six, the three transpositions
+have centralizer size two, and the two three-cycles have
+centralizer size three. Consequently
+\[
+ a_k=\frac{6^k+3\cdot 2^k+2\cdot 3^k}{6}.
+\]
+
+\section{Small cases}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Tuple length & 0 & 1 & 2 & 3 \\
+\midrule
+Orbits & 1 & 3 & 11 & 49 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For one entry, this reduces to the familiar three conjugacy classes.
+For more entries, independently counting conjugacy classes of
+individual elements would lose information about their relative
+position under a single shared conjugation. This distinction is
+the relevant feature for the finite holonomy application.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified.}
+See the immutable
+\href{https://github.com/inaciovasquez2020/urf-core/blob/5b25aec117428990342d869af9285f982b5d3517/lean/URF/Foundation/HolonomyOrbitCount.lean}{HolonomyOrbitCount module},
+\path{s3SimultaneousConjugation_orbit_count}, and
+\href{https://github.com/inaciovasquez2020/urf-core/pull/623}{the integration record}.
+The chapter concerns actual ordered tuples and the specified
+group action. No general claim about arbitrary signature fibers,
+entropy, or recovery of continuous gauge fields is implied.

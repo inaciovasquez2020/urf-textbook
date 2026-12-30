@@ -1,0 +1,55 @@
+\chapter{A Sharp Finite Probability Obstruction}
+\label{chap:sharp-probability-obstruction}
+
+\section{Reduction and total variation}
+
+Consider the specified rational five-outcome reference law
+\[
+ q=(1/350,\;9/350,\;9/350,\;33/175,\;53/70)
+\]
+and the scalar functional $R(p)=p_1+p_2+p_4/3$.
+The second reference target is $t=1/10$.
+For probability vectors $p,q$, write
+\[
+ \operatorname{TV}(p,q)=\tfrac12\sum_{i=1}^5|p_i-q_i|.
+\]
+Since the coefficients of $R$ lie between zero and one,
+\[
+ |R(p)-R(q)|\leq\operatorname{TV}(p,q).
+\]
+Indeed, the positive and negative parts of $p-q$ have equal mass,
+each equal to total variation, and weighting each by numbers
+between zero and one cannot increase that mass.
+
+\section{Exact sharp bounds}
+
+Direct rational arithmetic gives $R(q)=16/175$, so
+$t-R(q)=3/350$. The triangle inequality yields
+\[
+ \operatorname{TV}(p,q)+|R(p)-t|\geq3/350.
+\]
+Consequently at least one error is at least $3/700$.
+
+This minimax bound is attained. Move probability mass $3/700$
+from outcome five to outcome one, leaving the other entries unchanged:
+\[
+ w=\frac1{700}(5,18,18,132,527).
+\]
+The entries are nonnegative and sum to one. Here
+$R(w)=67/700$ and $t=70/700$, so each error equals $3/700$.
+This exact witness proves sharpness rather than merely suggesting
+a numerical lower bound.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified.}
+The source is the immutable
+\href{https://github.com/inaciovasquez2020/chronos-urf-rr/blob/df1f5033febdf5de43517c8220441d063e0041bc/lean/Chronos/Analytic/SharpObstruction.lean}{SharpObstruction module},
+including \path{reduce5_tv_contraction},
+\path{finite_sum_obstruction}, \path{finite_minimax_attained},
+and \path{finite_sharp_sum}.
+The \href{https://github.com/inaciovasquez2020/chronos-urf-rr/pull/1420}{integration record}
+reports the 23 declaration audits.
+This is an exact obstruction for the specified finite distributions
+and reduction; a physical identification or unrestricted stochastic
+growth obstruction would require additional hypotheses.
