@@ -1,0 +1,56 @@
+\chapter{Recovery Families and the Submodularity Defect}
+\label{chap:recovery-submodularity}
+
+\section{From recovery to rank}
+
+Let $E$ be a finite ground set and $V$ a finite-dimensional vector
+space over a field. Let $R(S)$ be a subspace of $V$ assigned
+monotonically to each subset $S$ of $E$. Define
+$r(S)=\dim R(S)$. For two subsets $S,T$, put
+\[
+ A=R(S),\quad B=R(T),\quad U=R(S\cup T),\quad I=R(S\cap T).
+\]
+Monotonicity gives $A+B\subseteq U$ and $I\subseteq A\cap B$.
+
+The ordinary subspace dimension identity states
+\[
+ \dim A+\dim B=\dim(A+B)+\dim(A\cap B).
+\]
+Subtracting this equality gives the exact recovery-rank defect
+\[
+ r(S\cup T)+r(S\cap T)-r(S)-r(T)
+ =\dim\bigl(U/(A+B)\bigr)-\dim\bigl((A\cap B)/I\bigr).
+\]
+The first quotient measures new joint recoverability beyond
+the sum of the separate recoveries. The second measures shared
+recovery not already accounted for by the intersection of the
+input sets.
+
+\section{Criterion and examples}
+
+Submodularity is equivalent to the first quotient dimension being
+no greater than the second. In particular, union preservation
+$R(S\cup T)=R(S)+R(T)$ is sufficient.
+
+For a two-element ground set, take the ambient space to be the
+one-dimensional field vector space. Set the empty and singleton
+recoveries equal to zero, and the joint recovery equal to the
+entire space. The interaction dimension is one and the overlap
+correction is zero. Submodularity fails. Thus monotonicity alone
+does not imply a submodular rank.
+
+In contrast, suppose both singleton recoveries are the same
+one-dimensional space, the joint recovery is that same space,
+and the empty recovery is zero. The interaction vanishes and
+the overlap correction is one. Submodularity holds.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified.}
+The exact finite-dimensional identity and criterion appear in
+\href{https://github.com/inaciovasquez2020/urf-core/blob/c76475acd67b224d487f041469fde47f59fc4a26/lean/URF/Recovery/RecoveryFamily.lean}{RecoveryFamily},
+including \path{recovery_pair_submodular_iff}.
+See \href{https://github.com/inaciovasquez2020/urf-core/pull/629}{the source integration}.
+The conclusion is a criterion for this specified subspace model,
+not a theorem asserting submodularity of all recovery problems or
+an unrestricted complexity separation.

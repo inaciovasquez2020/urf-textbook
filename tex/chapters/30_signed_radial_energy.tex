@@ -1,0 +1,62 @@
+\chapter{Signed-Energy Radial Nonexistence}
+\label{chap:signed-radial-energy}
+
+\section{The radial system}
+
+Consider differentiable real functions $f,p$ on the positive radial
+axis satisfying
+\[
+ f'=\frac{p}{r},\qquad
+ p'=\frac{Nf}{r}+Mrf+Lrf^3,
+ \qquad N>0,\quad L\geq0.
+\]
+The parameter $M$ is real and may be negative. Define the signed
+energy density
+\[
+ E(r)=\frac{p^2+Nf^2}{2r^2}+\frac{M}{2}f^2
+          +\frac{L}{4}f^4.
+\]
+For $M<0$ this density cannot simply be assumed nonnegative.
+
+The certificate assumes the stated differentiability and equations,
+the almost-everywhere strong measurability of the specified logarithmic energy, and
+integrability of $rE(r)$ on the positive axis with respect to
+Lebesgue measure. Here integrability is absolute integrability
+of the signed integrand; it is not just convergence of an
+improper conditionally convergent integral.
+
+\section{The obstruction}
+
+The product flux has the exact differential identity
+\[
+ (fp)'=2rE(r)+\frac{L}{2}rf^4.
+\]
+It follows immediately by applying the product rule and substituting
+the radial equations. The positive-mass and negative-mass branches
+require different arguments. In particular, the signed term
+cannot be discarded in the negative-mass branch. The formal
+development uses a corrected energy, tail estimates, and backward
+propagation to eliminate nonzero solutions.
+
+Under the full hypotheses of the certificate, the conclusion is
+$f(r)=0$ for every $r>0$. The first differential equation then
+also implies $p(r)=0$ for every positive radius. Thus a proposed
+nonzero radial profile with these properties must violate at least
+one of the hypotheses. The separate negative-mass theorem even
+allows $N\geq0$ and requires integrability only on a positive-radius
+tail, without the logarithmic measurability hypothesis.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified.}
+The exact definitions and hypotheses are in the
+\href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/c522633768d3627054a94de87f3e13f1ba3ca4c3/research/certificates/dfm_signed_energy_20261218/SignedEnergyFinal.lean}{signed-energy final module},
+\path{radial_signed_energy_nonexistence} and
+\path{radial_signed_energy_negative_mass_nonexistence}.
+The identity is developed in the corresponding
+\href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/c522633768d3627054a94de87f3e13f1ba3ca4c3/research/certificates/dfm_signed_energy_20261218/SignedFlux.lean}{flux module}.
+The \href{https://github.com/inaciovasquez2020/dfm-mkc-cosmology/pull/379}{integration record}
+contains the pinned certificate and its verification.
+Nonradial solutions, conditional convergence, and systems without
+the specified coefficient or regularity conditions are not excluded
+by this result.

@@ -1,0 +1,53 @@
+\chapter{Return Observations and Weighted Time Reversal}
+\label{chap:weighted-time-reversal}
+
+\section{An exact similarity}
+
+Let $A$ be a finite real matrix and let $D$ be a diagonal matrix
+with nonzero diagonal entries. Define its weighted reversal by
+\[
+ A^{\mathrm{rev}}=D^{-1}A^{\mathsf T}D.
+\]
+For a real time $t$, the power series of the matrix exponential
+and the similarity identity for every power give
+\[
+ \exp(tA^{\mathrm{rev}})
+   =D^{-1}{\exp(tA)}^{\mathsf T}D.
+\]
+Transposition preserves diagonal entries, and diagonal similarity
+does not change them. Hence
+\[
+ {\bigl(\exp(tA^{\mathrm{rev}})\bigr)}_{ii}
+   ={\bigl(\exp(tA)\bigr)}_{ii}.
+\]
+The two semigroups give identical state-return observations even
+when their off-diagonal transition data differ.
+
+\section{A finite ring application}
+
+The research certificate constructs a ring model with positive
+stationary weights and a signed circulation parameter $j$.
+Changing $j$ to $-j$ implements the corresponding weighted
+reversal of its generator. The diagonal return functions are
+therefore even in $j$. In the domain where both generators are
+valid rates, observing all diagonal return functions at all
+nonnegative times cannot distinguish the two directions of
+circulation.
+
+This is a structural observational ambiguity. It does not establish
+that every hidden parameter is unidentifiable, and it does not
+identify entropy production from return probabilities alone.
+
+\section{Verified source and scope}
+
+\noindent\textbf{Inherited status: Lean verified.}
+The immutable
+\href{https://github.com/inaciovasquez2020/biological-friction-framework/blob/a3eb6b981edb4a8a011ad7f48919145677e20428/proofs/web-audit-semigroup-20261217/WeightedTimeReversal.lean.inc}{weighted reversal source}
+contains \path{exp_weighted_reverse},
+\path{semigroup_return_invariant}, \path{generator_flip_current}
+and \path{ring_semigroup_return_even}.
+The \href{https://github.com/inaciovasquez2020/biological-friction-framework/pull/123}{integration record}
+provides the associated verification evidence.
+The application is an inverse problem for finite matrices and the
+specified ring model. It does not constitute biological or clinical
+validation of a physical dissipation mechanism.
